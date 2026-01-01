@@ -1,0 +1,42 @@
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Model Profiling
+ptflops>=0.7.0
+
+# Experiment Tracking
+mlflow>=2.8.0
+
+# Computer Vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Machine Learning
+scikit-learn>=1.3.0
+
+# Configuration
+PyYAML>=6.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Model Utilities
+torchsummary>=1.5.1
+
+# Progress Bars
+tqdm>=4.65.0
+
+# Face Detection (Optional - choose one based on Task 3.1.1.1)
+# facenet-pytorch>=2.5.3  # For MTCNN
+# retinaface-pytorch>=0.0.11  # For RetinaFace
