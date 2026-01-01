@@ -1,0 +1,114 @@
+# Face Recognition System Configuration
+
+# Directory Paths
+paths:
+  # Place your family photos here (jpg, png, etc.)
+  raw_photos: "/mnt/c/Users/akula/Pictures/Dubai_PhotosOnly"
+  # Detected face crops will be saved here
+  detected_faces: "data/detected_faces"
+  # Clustered faces organized by identity (folder name = label)
+  clustered_faces: "data/clustered"
+  # Trained models will be saved here
+  models: "data/models"
+
+# Face Detection Settings
+detection:
+  # Model to use: 'mtcnn' or 'retinaface'
+  model: "mtcnn"
+  # Minimum face size to detect (in pixels)
+  min_face_size: 40
+  # Detection confidence threshold (0.0 - 1.0)
+  # Higher value = fewer false positives, may miss some faces
+  confidence_threshold: 0.95
+  # Image size for detection
+  image_size: 160
+  # Batch size for processing
+  batch_size: 32
+  # Save face crops with padding
+  padding: 0.2
+  # NMS IoU threshold to prevent duplicate detections (0.0 - 1.0)
+  # Lower values = more aggressive filtering of overlaps
+  nms_iou_threshold: 0.4
+  # Minimum recognition confidence to accept prediction (0.0 - 1.0)
+  # Predictions below this are marked as "Unknown"
+  min_recognition_confidence: 0.70
+
+# Face Embedding Settings
+embedding:
+  # Model to use: 'facenet' or 'vggface2'
+  model: "facenet"
+  # Embedding dimension
+  embedding_size: 512
+  # Device: 'cuda' or 'cpu'
+  device: "cuda"
+
+# Clustering Settings
+clustering:
+  # Algorithm: 'dbscan' or 'hdbscan'
+  algorithm: "dbscan"
+  # DBSCAN epsilon (distance threshold)
+  eps: 0.5
+  # Minimum samples per cluster
+  min_samples: 3
+  # Metric for distance calculation
+  metric: "euclidean"
+  # Minimum cluster size to keep (filter out small clusters)
+  min_cluster_size: 5
+
+# Face Recognition Training Settings
+training:
+  # Model architecture: 'facenet', 'arcface', 'cosface'
+  model: "facenet"
+  # Training batch size
+  batch_size: 32
+  # Number of training epochs
+  epochs: 50
+  # Learning rate
+  learning_rate: 0.001
+  # Train/validation/test split ratios
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  # Minimum images per identity to include in training
+  min_images_per_identity: 10
+  # Image augmentation
+  augmentation:
+    enabled: true
+    horizontal_flip: true
+    rotation_range: 10
+    brightness_range: [0.8, 1.2]
+
+# Evaluation Settings
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+  # Generate confusion matrix
+  confusion_matrix: true
+  # Save misclassified examples
+  save_errors: true
+
+# Logging Settings
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # Log file path
+  log_file: "face_recognition.log"
+  # Console output
+  console: true
+
+# MLflow Experiment Tracking
+mlflow:
+  # Tracking URI (local directory or remote server)
+  tracking_uri: "mlruns"
+  # Experiment name
+  experiment_name: "face_recognition"
+  # Run name for training
+  run_name: "training_run"
+  # Run name for evaluation
+  eval_run_name: "evaluation_run"
+  # Number of sample images to log during evaluation
+  num_image_samples: 20

@@ -1,0 +1,5 @@
+- [] 1000s of photos of family members
+- [] Auto create a dataset of family members faces using face detection (use Sota models)
+- [] Cluster the faces using Sota models and create a dataset of unique faces
+- [] Train a face recognition model using the dataset of unique faces using Sota models
+- [] Check accuracy
