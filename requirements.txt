@@ -6,6 +6,9 @@ torchaudio>=2.0.0
 # Model Profiling
 ptflops>=0.7.0
 
+# Face Detection
+facenet-pytorch>=2.5.3
+
 # Experiment Tracking
 mlflow>=2.8.0
 
