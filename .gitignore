@@ -17,7 +17,7 @@ ENV/
 env/
 
 # Data
-data/
+/data/
 !data/.gitkeep
 
 # Logs
