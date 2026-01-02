@@ -265,17 +265,17 @@ This document provides a detailed implementation checklist organized by Epic →
 
 **Tasks**:
 
-- [ ] **Task 4.1.1.1**: Design model architecture in `src/models/face_recognition_net.py`
+- [x] **Task 4.1.1.1**: Design model architecture in `src/models/face_recognition_net.py`
   - Architecture: Conv layers + BatchNorm + ReLU + Dropout(0.2) + FC layers
   - Output: Embedding vector (e.g., 128-dim) or class logits
   - Manual: 4h | AI: 2h
-- [ ] **Task 4.1.1.2**: Implement model class inheriting from `nn.Module`
+- [x] **Task 4.1.1.2**: Implement model class inheriting from `nn.Module`
   - Include: `forward()`, `get_embedding()` methods
   - Manual: 3h | AI: 1.5h
-- [ ] **Task 4.1.1.3**: Add model summary and visualization
+- [x] **Task 4.1.1.3**: Add model summary and visualization
   - Use `torchsummary` or `torchinfo`
   - Manual: 1h | AI: 0.5h
-- [ ] **Task 4.1.1.4**: Write unit tests for model
+- [x] **Task 4.1.1.4**: Write unit tests for model
   - Test file: `tests/test_model.py`
   - Test: output shape, dropout behavior (train vs eval mode), parameter count
   - Manual: 2h | AI: 1h
@@ -296,14 +296,14 @@ This document provides a detailed implementation checklist organized by Epic →
 
 **Tasks**:
 
-- [ ] **Task 4.2.1.1**: Implement profiling script `src/models/profile_model.py`
+- [x] **Task 4.2.1.1**: Implement profiling script `src/models/profile_model.py`
   - Use `ptflops` library: `get_model_complexity_info()`
   - Output: MACs (GMACs), Params (Millions)
   - Manual: 2h | AI: 1h
-- [ ] **Task 4.2.1.2**: Create profiling report generator
+- [x] **Task 4.2.1.2**: Create profiling report generator
   - Save results to `logs/model_profile.txt`
   - Manual: 1h | AI: 0.5h
-- [ ] **Task 4.2.1.3**: Write unit tests for profiling
+- [x] **Task 4.2.1.3**: Write unit tests for profiling
   - Test file: `tests/test_profile_model.py`
   - Test: MACs/Params output format
   - Manual: 1h | AI: 0.5h
