@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 from tqdm import tqdm
 
-from src.models.face_recognition_net import FaceRecognitionNet
-from src.data.dataloader import get_dataloaders
+from src.models.face_recognition_net import FaceRecognitionModel
+from src.data.dataloader import create_dataloaders_from_config
 from src.evaluation.metrics import compute_all_metrics, print_metrics_report, compute_per_class_metrics
 from src.utils.config_loader import load_config
 from src.utils.device import get_device
@@ -221,9 +221,9 @@ def evaluate_from_config(
     print(f"Using device: {device}")
     
     # Create model
-    model = FaceRecognitionNet(
-        num_classes=config['model']['num_classes'],
-        dropout=config['model']['dropout']
+    model = FaceRecognitionModel(
+        num_classes=config.get('model.num_classes'),
+        dropout=config.get('model.dropout')
     )
     
     # Load checkpoint
@@ -233,7 +233,8 @@ def evaluate_from_config(
     
     # Get test dataloader
     print("Loading test dataset...")
-    _, _, test_loader = get_dataloaders(config)
+    dataloaders = create_dataloaders_from_config(config_path)
+    test_loader = dataloaders['test']
     print(f"Test set size: {len(test_loader.dataset)} samples")
     
     # Run evaluation
