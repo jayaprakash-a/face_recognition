@@ -43,6 +43,7 @@ source activate_env.sh
 ```
 
 **What the scripts do:**
+
 - ✓ Create conda environment with Python 3.10
 - ✓ Detect if you have an NVIDIA GPU
 - ✓ Install PyTorch with CUDA support (if GPU available) or CPU-only version

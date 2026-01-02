@@ -40,6 +40,7 @@ python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}')"
 ## Options
 
 ### Force CPU-only
+
 ```powershell
 # Windows
 .\setup_packages.ps1 -CpuOnly
@@ -49,21 +50,22 @@ python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}')"
 ```
 
 ### Specific CUDA version
+
 ```powershell
 # Windows
 .\setup_packages.ps1 -CudaVersion 12.4
 
-# Linux/Mac  
+# Linux/Mac
 ./setup_packages.sh --cuda-version 12.4
 ```
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Conda not found | Use Anaconda PowerShell Prompt (Windows) or `conda init bash` (Linux) |
-| GPU not detected | Check `nvidia-smi`, reinstall with specific CUDA version |
-| Permission denied (Linux) | Run `chmod +x *.sh` |
-| Can't activate in script | Run `conda activate face_recog` manually after activate_env script |
+| Issue                     | Solution                                                              |
+| ------------------------- | --------------------------------------------------------------------- |
+| Conda not found           | Use Anaconda PowerShell Prompt (Windows) or `conda init bash` (Linux) |
+| GPU not detected          | Check `nvidia-smi`, reinstall with specific CUDA version              |
+| Permission denied (Linux) | Run `chmod +x *.sh`                                                   |
+| Can't activate in script  | Run `conda activate face_recog` manually after activate_env script    |
 
 See [SCRIPTS_README.md](SCRIPTS_README.md) for full documentation.
