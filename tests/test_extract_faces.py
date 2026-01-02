@@ -164,7 +164,7 @@ class TestExtractFromDirectory:
                 verbose=False
             )
             
-            assert isinstance(statsdict)
+            assert isinstance(stats, dict)
             assert stats['total_images'] == 3
             assert 'total_faces_extracted' in stats
             assert 'successful' in stats
