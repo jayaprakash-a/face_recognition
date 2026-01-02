@@ -2,50 +2,58 @@
 
 ## Quick Start (Recommended)
 
-The easiest way to set up your environment is using the automated setup script that detects your hardware and installs the appropriate dependencies.
+The easiest way to set up your environment is using the automated shell scripts that detect your hardware and install the appropriate dependencies.
 
-### 1. Create Conda Environment
-
-```powershell
-# Accept Terms of Service for all required channels
-conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
-conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
-conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/msys2
-
-# Create environment with Python 3.10
-conda create -n face_recog python=3.10 -y
-```
-
-### 2. Activate Environment
+### Windows (PowerShell)
 
 ```powershell
+# Step 1: Create/activate conda environment
+.\activate_env.ps1
+
+# Step 2: Activate environment
 conda activate face_recog
+
+# Step 3: Install packages (auto-detects GPU)
+.\setup_packages.ps1
+
+# Optional: Force CPU-only
+.\setup_packages.ps1 -CpuOnly
+
+# Optional: Specify CUDA version
+.\setup_packages.ps1 -CudaVersion 12.4
 ```
 
-### 3. Run Automated Setup
+### Linux/Mac (Bash)
 
-```powershell
-# Automatic setup (detects GPU and installs appropriate PyTorch)
-python setup_environment.py
+```bash
+# Step 1: Make scripts executable
+chmod +x activate_env.sh setup_packages.sh
 
-# Or preview what will be installed without making changes
-python setup_environment.py --dry-run
+# Step 2: Create/activate conda environment
+source activate_env.sh
 
-# Force specific CUDA version
-python setup_environment.py --cuda-version 12.4
+# Step 3: Install packages (auto-detects GPU)
+./setup_packages.sh
+
+# Optional: Force CPU-only
+./setup_packages.sh --cpu-only
+
+# Optional: Specify CUDA version
+./setup_packages.sh --cuda-version 12.4
 ```
 
-The setup script will:
-
+**What the scripts do:**
+- ✓ Create conda environment with Python 3.10
 - ✓ Detect if you have an NVIDIA GPU
 - ✓ Install PyTorch with CUDA support (if GPU available) or CPU-only version
 - ✓ Install all other dependencies from requirements.txt
 - ✓ Verify the installation
-- ✓ Create a device_config.py file with your system capabilities
 
-### 4. Verify Installation
+See [SCRIPTS_README.md](SCRIPTS_README.md) for detailed documentation.
 
-```powershell
+### Verify Installation
+
+```bash
 # Check installation
 python -c "from src.utils.device import print_device_info; print_device_info()"
 
@@ -104,6 +112,21 @@ python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA av
 
 # Detailed device information
 python -c "from src.utils.device import print_device_info; print_device_info()"
+```
+
+## Alternative Python-based Setup
+
+You can also use the Python script for setup (requires Python to be already installed):
+
+```bash
+# Automatic setup (detects GPU and installs appropriate PyTorch)
+python setup_environment.py
+
+# Preview without installing
+python setup_environment.py --dry-run
+
+# Force specific CUDA version
+python setup_environment.py --cuda-version 12.4
 ```
 
 ## Alternative: Using venv (without Anaconda)
