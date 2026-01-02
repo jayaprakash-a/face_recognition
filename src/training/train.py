@@ -22,6 +22,7 @@ import json
 from src.utils.device import get_device, move_to_device
 from src.training.loss import get_loss_function
 from src.training.optimizer import get_optimizer_and_scheduler
+from src.utils.mlflow_logger import MLflowLogger
 
 
 class EarlyStopping:
@@ -87,7 +88,9 @@ class Trainer:
                  val_loader: Optional[DataLoader] = None,
                  config: Optional[Dict[str, Any]] = None,
                  checkpoint_dir: str = 'models/checkpoints',
-                 device: Optional[str] = None):
+                 device: Optional[str] = None,
+                 use_mlflow: bool = False,
+                 mlflow_experiment: str = 'face_recognition'):
         """
         Initialize trainer.
         
@@ -98,6 +101,8 @@ class Trainer:
             config: Training configuration dictionary.
             checkpoint_dir: Directory to save checkpoints.
             device: Device to use (None for auto-detect).
+            use_mlflow: Whether to use MLflow for experiment tracking.
+            mlflow_experiment: Name of MLflow experiment.
         """
         self.config = config or {}
         self.training_config = self.config.get('training', {})
@@ -128,6 +133,12 @@ class Trainer:
         # Checkpointing
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        
+        # MLflow logging
+        self.use_mlflow = use_mlflow
+        self.mlflow_logger = None
+        if self.use_mlflow:
+            self.mlflow_logger = MLflowLogger(experiment_name=mlflow_experiment)
         self.save_best_only = self.training_config.get('save_best_only', False)
         
         # Metrics tracking
@@ -307,12 +318,13 @@ class Trainer:
         
         return checkpoint
     
-    def train(self, resume_from: Optional[str] = None) -> Dict[str, Any]:
+    def train(self, resume_from: Optional[str] = None, run_name: Optional[str] = None) -> Dict[str, Any]:
         """
         Main training loop.
         
         Args:
             resume_from: Path to checkpoint to resume from (optional).
+            run_name: Name for MLflow run (optional).
         
         Returns:
             Training history dictionary.
@@ -320,6 +332,14 @@ class Trainer:
         # Resume from checkpoint if provided
         if resume_from:
             self.load_checkpoint(resume_from)
+        
+        # Start MLflow run
+        if self.use_mlflow and self.mlflow_logger:
+            self.mlflow_logger.start_run(run_name=run_name)
+            # Log configuration
+            self.mlflow_logger.log_config(self.config)
+            # Log system info
+            self.mlflow_logger.set_tag('device', str(self.device))
         
         print(f"\nStarting training for {self.num_epochs} epochs...")
         print(f"Training samples: {len(self.train_loader.dataset)}")
@@ -329,6 +349,8 @@ class Trainer:
         print(f"Optimizer: {self.optimizer.__class__.__name__}")
         print(f"Scheduler: {self.scheduler.__class__.__name__ if self.scheduler else 'None'}")
         print(f"Loss function: {self.loss_fn.__class__.__name__}")
+        if self.use_mlflow:
+            print(f"MLflow run ID: {self.mlflow_logger.get_run_id()}")
         print()
         
         start_time = time.time()
@@ -367,6 +389,17 @@ class Trainer:
                 print(f"  Val Loss: {val_loss:.4f}, Val Acc: {val_acc:.2f}%")
             print(f"  Learning Rate: {current_lr:.6f}")
             
+            # Log metrics to MLflow
+            if self.use_mlflow and self.mlflow_logger:
+                metrics = {
+                    'train_loss': train_loss,
+                    'train_acc': train_acc,
+                    'val_loss': val_loss,
+                    'val_acc': val_acc,
+                    'learning_rate': current_lr
+                }
+                self.mlflow_logger.log_metrics(metrics, step=epoch)
+            
             # Save checkpoint
             is_best = val_acc > self.best_val_acc if self.val_loader else train_acc > self.best_val_acc
             if is_best:
@@ -399,6 +432,23 @@ class Trainer:
         with open(history_path, 'w') as f:
             json.dump(self.history, f, indent=2)
         print(f"Training history saved: {history_path}")
+        
+        # Log artifacts to MLflow
+        if self.use_mlflow and self.mlflow_logger:
+            # Log training history
+            self.mlflow_logger.log_artifact(str(history_path), artifact_path='history')
+            # Log best model checkpoint
+            best_checkpoint = self.checkpoint_dir / 'best_model.pth'
+            if best_checkpoint.exists():
+                self.mlflow_logger.log_checkpoint(str(best_checkpoint))
+            # Log final metrics
+            self.mlflow_logger.log_metrics({
+                'final_best_val_acc': self.best_val_acc,
+                'total_training_time_minutes': total_time / 60
+            })
+            # End MLflow run
+            self.mlflow_logger.end_run()
+            print(f"MLflow run completed")
         
         return self.history
 
